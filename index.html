@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>FENG · Threads 授權回呼</title>
+<style>body{margin:12vh auto;padding:24px;max-width:500px;background:#141924;color:#eee;font:17px/1.7 system-ui}b{color:#f2c992;letter-spacing:3px}button{background:#f2c992;color:#171922;border:0;padding:14px 22px;border-radius:8px;font:inherit}small{display:block;margin-top:24px;color:#bcc7dd}</style>
+<b>FENG AI OFFICE</b><h1>Threads 授權回呼</h1><p id="msg">頁面已就緒。請從電腦的 ThreadsCheck 開始授權。</p><button hidden>複製回呼網址</button><small>完整回呼網址包含一次性授權碼，只能貼到自己的 ThreadsCheck。請勿分享、截圖或上傳。此頁不會要求密鑰。</small>
+<script>
+(()=>{
+const url=new URL(location.href),p=url.searchParams,m=document.querySelector('p'),b=document.querySelector('button');
+if(url.search||url.hash)history.replaceState(null,'',url.pathname);
+if(p.has('error'))m.textContent='未取得授權。請回到 ThreadsCheck 重新開始。';
+else if(p.has('code')||p.has('state')){
+if(!p.get('code')||!p.get('state')||p.getAll('code').length!==1||p.getAll('state').length!==1){m.textContent='回呼資料不完整，請重新授權。';return}
+m.textContent='已收到回呼。按下方按鈕，再貼到 ThreadsCheck 的完整回呼網址欄。請勿重新整理。';
+b.hidden=false;b.onclick=async()=>{try{await navigator.clipboard.writeText(url.href);m.textContent='已複製。請立即貼到 ThreadsCheck，完成後清除剪貼簿。'}catch{prompt('請手動複製到 ThreadsCheck，勿分享',url.href)}}
+}
+})();
+</script></html>
